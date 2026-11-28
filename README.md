@@ -54,7 +54,7 @@ ruby bin/rails test
 1. Залити зміни на GitHub (`git push`).
 2. На https://dashboard.render.com: **New → Blueprint** → підключити GitHub і репозиторій `techparts` → гілка `main` → **Deploy Blueprint**.
 3. Render збирає образ Docker (`bundle install`, `assets:precompile`), а під час запуску контейнер виконує
-   `db:prepare` і `db:seed` (фото беруться з `db/seed_images`, змінна `PHOTOS=cache`) та запускає Puma.
+   `db:migrate`, запускає Puma і паралельно у фоні `db:seed` (фото беруться з `db/seed_images`, змінна `PHOTOS=cache`).
 4. Застосунок доступний за адресою виду `https://techparts-xxxx.onrender.com`; кожен push у `main` розгортається автоматично.
 
 Обмеження безкоштовного плану: сервіс «засинає» після 15 хв без запитів (перший запит — близько хвилини),

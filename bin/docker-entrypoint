@@ -1,6 +1,9 @@
 #!/bin/sh
-# [ВЛАСНИЙ КОД] Запуск контейнера: міграції, демонстраційні дані, вебсервер
+# [ВЛАСНИЙ КОД] Запуск контейнера на Render.
+# 1) db:migrate — створює базу SQLite і таблиці (без демо-даних, тому швидко);
+# 2) db:seed у фоні — демонстраційні дані та фото заповнюються паралельно із запуском сервера;
+# 3) вебсервер Puma одразу відкриває порт, тож Render бачить, що сервіс запущено.
 set -e
-ruby bin/rails db:prepare
-ruby bin/rails db:seed
+ruby bin/rails db:migrate
+ruby bin/rails db:seed &
 exec ruby bin/rails server -b 0.0.0.0 -p "${PORT:-10000}"
