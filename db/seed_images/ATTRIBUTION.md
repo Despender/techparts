@@ -2,36 +2,35 @@
 
 - case-ch360.jpg — «J1900 SoC ITX Mainboard in Micro-ATX Computer Case IMG 1957.JPG», автор: Hans Haase, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:J1900_SoC_ITX_Mainboard_in_Micro-ATX_Computer_Case_IMG_1957.JPG
 - case-h5flow.jpg — «ATX computer case - left - 2018-05-18.jpg», автор: Bretwa, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ATX_computer_case_-_left_-_2018-05-18.jpg
-- case-ll216.jpg — «ATX computer case - left - 2018-05-18.jpg», автор: Bretwa, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ATX_computer_case_-_left_-_2018-05-18.jpg
+- case-ll216.jpg — «Lian Li Industrial headquarters 20150210.jpg», автор: Solomon203, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lian_Li_Industrial_headquarters_20150210.jpg
 - cool-ak400.jpg — «DeepCool AK400 1.jpg», автор: photo: Qurren (talk) Taken with Canon PowerShot G9 X, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:DeepCool_AK400_1.jpg
 - cool-lf2-240.jpg — «Corsair H100i 240mm CPU cooler. On MSI Z590 Torpedo motherboard. (51987363353).jpg», автор: Chi Ho Chan from Hong Kong, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:Corsair_H100i_240mm_CPU_cooler._On_MSI_Z590_Torpedo_motherboard._(51987363353).jpg
 - cool-nhd15.jpg — «NH-D15 with classic fans.jpg», автор: Kaleb Kloppe, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:NH-D15_with_classic_fans.jpg
-- cpu-i3-12100f.jpg — «CPU processor coolant (2026).jpg», автор: Gpkp, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:CPU_processor_coolant_(2026).jpg
-- cpu-i5-13400f.jpg — «CPU processor coolant (2026).jpg», автор: Gpkp, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:CPU_processor_coolant_(2026).jpg
+- cpu-i3-12100f.jpg — «Intel Core i3 540.jpg», автор: 永井頼人, ліцензія: CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Intel_Core_i3_540.jpg
+- cpu-i5-13400f.jpg — «Intel Core i5 750 1.jpg», автор: Photo: Qurren (talk), with IXY Digital 10 compact digital camera., ліцензія: CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Intel_Core_i5_750_1.jpg
 - cpu-i5-14600k.jpg — «Intel Core i5-13600KF with LGA 1700 socket.jpg», автор: Pathfinbird, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Intel_Core_i5-13600KF_with_LGA_1700_socket.jpg
-- cpu-i7-14700k.jpg — «CPU processor coolant (2026).jpg», автор: Gpkp, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:CPU_processor_coolant_(2026).jpg
-- cpu-r5-5600.jpg — «CPU processor coolant (2026).jpg», автор: Gpkp, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:CPU_processor_coolant_(2026).jpg
+- cpu-i7-14700k.jpg — «2023 Intel Core i7 12700KF (5).jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Intel_Core_i7_12700KF_(5).jpg
+- cpu-r5-5600.jpg — «AMD Ryzen 7 1800X.jpg», автор: Brian Wong, ліцензія: CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:AMD_Ryzen_7_1800X.jpg
 - cpu-r5-7600.jpg — «AMD Ryzen 5 7600 top IMGP6773 smial wp.jpg», автор: Smial (talk), ліцензія: FAL, https://commons.wikimedia.org/wiki/File:AMD_Ryzen_5_7600_top_IMGP6773_smial_wp.jpg
 - cpu-r7-7800x3d.jpg — «AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 7 7800X3D@100-000000910 BS 2312PGY 9LW3390030138 DSCx01.jpg», автор: FritzchensFritz, ліцензія: CC0, https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_7_7800X3D@100-000000910_BS_2312PGY_9LW3390030138_DSCx01.jpg
 - gpu-rtx4060.jpg — «2023 Gigabyte GeForce RTX 4070 Aero OC 12GB (6).jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(6).jpg
-- gpu-rtx4060ti.jpg — «2023 Gigabyte GeForce RTX 4070 Aero OC 12GB (6).jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(6).jpg
+- gpu-rtx4060ti.jpg — «2023 MSI GeForce RTX 2080 Gaming X Trio (5).jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_MSI_GeForce_RTX_2080_Gaming_X_Trio_(5).jpg
 - gpu-rtx4070s.jpg — «2023 Gigabyte GeForce RTX 4070 Aero OC 12GB (3).jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Gigabyte_GeForce_RTX_4070_Aero_OC_12GB_(3).jpg
-- gpu-rx7600.jpg — «Håkan Lans computer color graphics card Datacolor.jpg», автор: Agnes Andersson, ліцензія: CC BY 4.0, https://commons.wikimedia.org/wiki/File:H%C3%A5kan_Lans_computer_color_graphics_card_Datacolor.jpg
-- gpu-rx7800xt.jpg — «Håkan Lans computer color graphics card Datacolor.jpg», автор: Agnes Andersson, ліцензія: CC BY 4.0, https://commons.wikimedia.org/wiki/File:H%C3%A5kan_Lans_computer_color_graphics_card_Datacolor.jpg
+- gpu-rx7600.jpg — «ASUS AMD RX 6600 XT, in the box. (51999585263).jpg», автор: Chi Ho Chan from Hong Kong, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:ASUS_AMD_RX_6600_XT,_in_the_box._(51999585263).jpg
+- gpu-rx7800xt.jpg — «Amd-radeon-rx6800xt-from2020year-angle.jpg», автор: Vitaly Zdanevich, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amd-radeon-rx6800xt-from2020year-angle.jpg
 - hdd-bc-2t.jpg — «Seagate Barracuda 1500GB 02.jpg», автор: Hubert Berberich (HubiB), ліцензія: CC BY 3.0, https://commons.wikimedia.org/wiki/File:Seagate_Barracuda_1500GB_02.jpg
 - hdd-wb-4t.jpg — «WD Blue Hard Disk Drive connected to Laptop via USB-C.jpg», автор: Augkun-ane, ліцензія: CC BY 4.0, https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg
-- mb-a620m-asr.jpg — «Amazon Echo Dot (RS03QR) - motherboard-0557.jpg», автор: Raimond Spekking, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_(RS03QR)_-_motherboard-0557.jpg
+- mb-a620m-asr.jpg — «Dell PowerEdge 500SC ATX motherboard front.jpg», автор: RichardG867, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dell_PowerEdge_500SC_ATX_motherboard_front.jpg
 - mb-b550-msi.jpg — «MSI B550 Tomahawk 19354.jpg», автор: Michael Wolf (Webseite), ліцензія: CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_19354.jpg
-- mb-b650-tuf.jpg — «Amazon Echo Dot (RS03QR) - motherboard-0557.jpg», автор: Raimond Spekking, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_(RS03QR)_-_motherboard-0557.jpg
-- mb-b760m-gb.jpg — «Amazon Echo Dot (RS03QR) - motherboard-0557.jpg», автор: Raimond Spekking, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_(RS03QR)_-_motherboard-0557.jpg
-- mb-z790-msi.jpg — «Amazon Echo Dot (RS03QR) - motherboard-0557.jpg», автор: Raimond Spekking, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amazon_Echo_Dot_(RS03QR)_-_motherboard-0557.jpg
-- psu-cht-600.jpg — «ATX Computer power supply unit.jpg», автор: Dmitry Makeev, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg
+- mb-b650-tuf.jpg — «ASUS TUF Gaming motherboards 20190601.jpg», автор: Solomon203, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ASUS_TUF_Gaming_motherboards_20190601.jpg
+- mb-b760m-gb.jpg — «GIGABYTE P55-UD6 Motherboard Unboxed.jpg», автор: Axel Bührmann, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:GIGABYTE_P55-UD6_Motherboard_Unboxed.jpg
+- psu-cht-600.jpg — «Chieftec Touchgehäuse (3333043436).jpg», автор: Simon Wüllhorst, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chieftec_Touchgeh%C3%A4use_(3333043436).jpg
 - psu-pp12-650.jpg — «TFX power supply unit.jpg», автор: Dsimic, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TFX_power_supply_unit.jpg
 - psu-rm750e.jpg — «ATX Computer power supply unit.jpg», автор: Dmitry Makeev, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg
-- ram-fb-16-d4.jpg — «Pile of Laptop & Desktop RAM Memory Modules.jpg», автор: Wilbysuffolk, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Pile_of_Laptop_%26_Desktop_RAM_Memory_Modules.jpg
-- ram-fb-16-d5.jpg — «Kingston FURY Impact DDR5 SO-DIMM Laptop Memory 32GB Module - rear view.jpg», автор: ITEagle Europe - Sebastiaan Broekhoven, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Kingston_FURY_Impact_DDR5_SO-DIMM_Laptop_Memory_32GB_Module_-_rear_view.jpg
+- ram-fb-16-d4.jpg — «HyperX Fury 4gb DDR3.jpg», автор: Mr Yukio, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HyperX_Fury_4gb_DDR3.jpg
+- ram-fb-16-d5.jpg — «DDR5 SDRAM IMGP6304 smial wp.jpg», автор: Smial (talk), ліцензія: FAL, https://commons.wikimedia.org/wiki/File:DDR5_SDRAM_IMGP6304_smial_wp.jpg
 - ram-rj-32-d4.jpg — «G.Skill RipjawsX DDR3 memory modules.JPG», автор: Ilya Plekhanov, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:G.Skill_RipjawsX_DDR3_memory_modules.JPG
-- ram-vg-32-d5.jpg — «TWSC 8GB DDR5-4800 SO-DIMM memory module - front view.jpg», автор: ITEagle Europe - Sebastiaan Broekhoven, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TWSC_8GB_DDR5-4800_SO-DIMM_memory_module_-_front_view.jpg
+- ram-vg-32-d5.jpg — «2023 Pamięci Corsair Vengeance RGB.jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Pami%C4%99ci_Corsair_Vengeance_RGB.jpg
 - ssd-980-1t.jpg — «Samsung 980 PRO PCIe 4.0 NVMe SSD 1TB-top PNr°0915.jpg», автор: D-Kuru, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg
 - ssd-nv2-2t.jpg — «2023 Dysk SSD Kingston NV2 2TB.jpg», автор: Jacek Halicki, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:2023_Dysk_SSD_Kingston_NV2_2TB.jpg
 - ssd-sn580-500.jpg — «256GB 2230 NVME SSD + 256GB NGFF SSD.jpg», автор: User5515, ліцензія: CC0, https://commons.wikimedia.org/wiki/File:256GB_2230_NVME_SSD_%2B_256GB_NGFF_SSD.jpg

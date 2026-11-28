@@ -8,6 +8,7 @@
 require "net/http"
 require "json"
 require "fileutils"
+require "set"
 
 class ProductPhotoFetcher
   class RateLimited < StandardError
@@ -29,13 +30,18 @@ class ProductPhotoFetcher
 
   # Слова в назві файлу, що вказують на непридатне фото товару
   EXCLUDED_WORDS = %w[screenshot screen diagram chart graph logo bottom underside back die dieshot xray
-                      benchmark map table comparison].freeze
+                      benchmark map table comparison laptop notebook sodimm phone smartphone tablet echo
+                      amazon router console coolant paste].freeze
+  EXCLUDED_PHRASES = ["so dimm"].freeze
 
   # Загальні запити, якщо за назвою моделі нічого придатного не знайдено
   CATEGORY_FALLBACK = {
-    "processors" => ["CPU processor"], "gpus" => ["graphics card"], "motherboards" => ["motherboard"],
-    "ram" => ["DDR4 memory module", "RAM memory module"], "storage" => ["hard disk drive", "solid state drive"],
-    "psu" => ["ATX power supply"], "cases" => ["computer case"], "cooling" => ["CPU cooler"]
+    "processors" => ["Intel Core processor", "AMD Ryzen processor", "desktop CPU"],
+    "gpus" => ["GeForce graphics card", "Radeon graphics card", "PCI Express graphics card"],
+    "motherboards" => ["ATX motherboard", "Micro ATX motherboard", "desktop motherboard"],
+    "ram" => ["DDR4 SDRAM", "DIMM memory module"], "storage" => ["hard disk drive", "NVMe SSD"],
+    "psu" => ["ATX power supply", "computer power supply"], "cases" => ["ATX computer case", "computer case tower"],
+    "cooling" => ["CPU cooler", "CPU heatsink fan"]
   }.freeze
 
   def initialize(output: $stdout)
@@ -43,6 +49,9 @@ class ProductPhotoFetcher
     @last_request_at = nil
     FileUtils.mkdir_p(CACHE_DIR)
     @sources = File.exist?(SOURCES) ? JSON.parse(File.read(SOURCES)) : {}
+    # Фото, які вже використані іншими товарами, повторно не беремо — кожен товар має власне фото
+    @used_titles = @sources.select { |sku, _| File.exist?(CACHE_DIR.join("#{sku.downcase}.jpg")) }
+                           .map { |_, info| info["title"] }.to_set
   end
 
   def attach(product, queries)
@@ -101,6 +110,7 @@ class ProductPhotoFetcher
     path = CACHE_DIR.join("#{product.sku.downcase}.jpg")
     File.binwrite(path, http_get(image[:url]))
     @sources[product.sku] = image.except(:url).transform_keys(&:to_s)
+    @used_titles << image[:title]
     File.write(SOURCES, JSON.pretty_generate(@sources.sort.to_h))
     path
   end
@@ -114,7 +124,9 @@ class ProductPhotoFetcher
     uri = URI(API)
     uri.query = URI.encode_www_form(params)
     pages = JSON.parse(http_get(uri)).dig("query", "pages")&.values || []
-    page = pages.sort_by { |p| p["index"].to_i }.find { |p| suitable?(p, query) }
+    page = pages.sort_by { |p| p["index"].to_i }.find do |p|
+      suitable?(p, query) && !@used_titles.include?(p["title"].delete_prefix("File:"))
+    end
     return unless page
 
     info = page["imageinfo"][0]
@@ -131,6 +143,7 @@ class ProductPhotoFetcher
     title = normalize(page["title"].delete_prefix("File:").sub(/\.\w+\z/, ""))
     title_words = title.split
     return false if (title_words & EXCLUDED_WORDS).any?
+    return false if EXCLUDED_PHRASES.any? { |phrase| title.include?(phrase) }
 
     tokens = normalize(query).split.reject { |t| t.length < 2 }
     numeric, words = tokens.partition { |t| t.match?(/\d/) }
