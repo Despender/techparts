@@ -1,0 +1,80 @@
+<%# [ВЛАСНИЙ КОД] Картка товару: фото, ціна, наявність, характеристики, опис, відгуки (FR-3.4) %>
+<% content_for :title, @product.name %>
+
+<p class="breadcrumbs">
+  <%= link_to "Каталог", products_path %> ›
+  <% if @product.category.parent %><%= link_to @product.category.parent.name, products_path(category_id: @product.category.parent.id) %> ›<% end %>
+  <%= link_to @product.category.name, products_path(category_id: @product.category.id) %>
+</p>
+
+<div class="product-detail">
+  <div class="product-photo"><%= product_image(@product) %></div>
+
+  <div class="product-info">
+    <h1><%= @product.name %></h1>
+    <p class="muted">Бренд: <%= @product.brand %> · Артикул: <%= @product.sku %></p>
+    <% if @product.average_rating %>
+      <p class="rating"><%= stars(@product.average_rating) %> <%= @product.average_rating %> (<%= @reviews.size %>)</p>
+    <% end %>
+    <div class="price price-big"><%= price(@product.price) %></div>
+    <%= stock_label(@product) %>
+
+    <% if @product.available? %>
+      <%= form_with url: cart_items_path, class: "inline-form" do %>
+        <%= hidden_field_tag :product_id, @product.id %>
+        <%= number_field_tag :quantity, 1, min: 1, max: @product.stock, "aria-label": "Кількість" %>
+        <%= submit_tag "Додати до кошика", name: nil, class: "btn" %>
+      <% end %>
+    <% end %>
+
+    <% if @wishlist_item %>
+      <%= button_to "♥ Видалити зі списку бажань", wishlist_item_path(@wishlist_item), method: :delete, class: "btn btn-outline" %>
+    <% else %>
+      <%= button_to "♡ До списку бажань", wishlist_items_path, params: { product_id: @product.id }, class: "btn btn-outline" %>
+    <% end %>
+  </div>
+</div>
+
+<section>
+  <h2>Характеристики</h2>
+  <% if @product.specs.present? %>
+    <table class="table specs">
+      <% @product.specs.each do |key, value| %>
+        <tr><th><%= Product.spec_label(key) %></th><td><%= value %></td></tr>
+      <% end %>
+    </table>
+  <% else %>
+    <p class="muted">Характеристики не вказано.</p>
+  <% end %>
+</section>
+
+<section>
+  <h2>Опис</h2>
+  <p><%= @product.description.presence || "Опис відсутній." %></p>
+</section>
+
+<section>
+  <h2>Відгуки (<%= @reviews.size %>)</h2>
+  <% @reviews.each do |review| %>
+    <div class="review">
+      <strong><%= review.user.name %></strong>
+      <span class="rating"><%= stars(review.rating) %></span>
+      <small class="muted"><%= format_time(review.created_at) %></small>
+      <p><%= review.body %></p>
+    </div>
+  <% end %>
+  <p class="muted"><%= "Поки що відгуків немає." if @reviews.empty? %></p>
+
+  <% if @can_review %>
+    <h3>Залишити відгук</h3>
+    <%= form_with model: @review, url: product_reviews_path(@product), class: "form" do |f| %>
+      <%= f.label :rating, "Оцінка" %>
+      <%= f.select :rating, (1..5).to_a.reverse.map { |n| ["#{n} ★", n] } %>
+      <%= f.label :body, "Ваш відгук" %>
+      <%= f.text_area :body, rows: 4 %>
+      <%= f.submit "Надіслати на модерацію", class: "btn" %>
+    <% end %>
+  <% elsif !logged_in? %>
+    <p class="muted"><%= link_to "Увійдіть", login_path %>, щоб залишити відгук (лише для придбаних товарів).</p>
+  <% end %>
+</section>

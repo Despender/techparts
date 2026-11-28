@@ -1,0 +1,51 @@
+<%# [ВЛАСНИЙ КОД] Форма оплати карткою (FR-8). Демонстраційний режим: кошти не списуються %>
+<% content_for :title, "Оплата замовлення №#{@order.id}" %>
+<h1>Оплата замовлення №<%= @order.id %></h1>
+
+<div class="checkout">
+  <%= form_with scope: :card, url: order_payment_path(@order), class: "form card-form", data: { card_form: true } do |f| %>
+    <div class="card-preview" aria-hidden="true">
+      <span class="card-chip"></span>
+      <span class="card-number" data-card-preview>•••• •••• •••• ••••</span>
+      <span class="card-brand" data-card-brand>Visa / Mastercard</span>
+    </div>
+
+    <%= f.label :number, "Номер картки" %>
+    <%= f.text_field :number, value: nil, inputmode: "numeric", autocomplete: "cc-number",
+                     maxlength: 23, placeholder: "0000 0000 0000 0000", data: { card_number: true } %>
+    <div class="form-row">
+      <div>
+        <%= f.label :expiry, "Термін дії" %>
+        <%= f.text_field :expiry, value: nil, inputmode: "numeric", autocomplete: "cc-exp",
+                         maxlength: 5, placeholder: "ММ/РР", data: { card_expiry: true } %>
+      </div>
+      <div>
+        <%= f.label :cvv, "CVV" %>
+        <%= f.password_field :cvv, value: nil, inputmode: "numeric", autocomplete: "cc-csc", maxlength: 4, placeholder: "•••" %>
+      </div>
+    </div>
+    <%= f.label :holder, "Власник картки" %>
+    <%= f.text_field :holder, value: params.dig(:card, :holder), autocomplete: "cc-name", placeholder: "IVAN PETRENKO" %>
+
+    <%= f.submit "Сплатити #{price(@order.total)}", class: "btn btn-block" %>
+    <p class="muted small">🔒 Дані картки не зберігаються: у системі лишаються тільки платіжна система й 4 останні цифри.</p>
+  <% end %>
+
+  <aside class="summary">
+    <h3>До сплати</h3>
+    <ul>
+      <% @order.order_items.each do |item| %>
+        <li><span><%= item.product.name %> × <%= item.quantity %></span> <strong><%= price(item.subtotal) %></strong></li>
+      <% end %>
+    </ul>
+    <p class="summary-row"><span>Доставка:</span> <strong><%= @order.delivery_cost.zero? ? "безкоштовно" : price(@order.delivery_cost) %></strong></p>
+    <p class="total">Разом: <%= price(@order.total) %></p>
+    <div class="test-cards">
+      <strong>Демонстраційний режим</strong>
+      <p>Успішна оплата: <code>4242 4242 4242 4242</code><br>
+         Відмова банку: <code>4000 0000 0000 0002</code><br>
+         Термін дії — будь-яка майбутня дата, CVV — будь-які 3 цифри.</p>
+    </div>
+    <%= link_to "Оплатити пізніше →", order_path(@order) %>
+  </aside>
+</div>

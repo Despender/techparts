@@ -1,0 +1,8 @@
+# [ГЕНЕРОВАНО] bin/rails active_storage:install — сервіси зберігання файлів Active Storage
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>

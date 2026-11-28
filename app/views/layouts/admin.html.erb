@@ -1,0 +1,46 @@
+<%# [ВЛАСНИЙ КОД] Layout адмін-панелі з бічною панеллю (SRS 4.1.2): Товари, Категорії, Замовлення, Користувачі, Відгуки, Звернення, Звіти %>
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <title><%= content_for?(:title) ? "#{yield(:title)} — Адмін-панель TechParts" : "Адмін-панель TechParts" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="admin">
+    <header class="site-header admin-header">
+      <div class="container header-row">
+        <%= link_to admin_root_path, class: "logo" do %>Tech<span>Parts</span> <small>адмін</small><% end %>
+        <nav class="header-nav">
+          <%= link_to "← До магазину", root_path %>
+          <span class="user-name">👤 <%= current_user.name %> (<%= current_user.role_label %>)</span>
+          <%= button_to "Вийти", logout_path, method: :delete, class: "link-button" %>
+        </nav>
+      </div>
+    </header>
+
+    <div class="container admin-layout">
+      <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-input">
+      <label for="sidebar-toggle" class="sidebar-toggle-btn">☰ Меню</label>
+      <aside class="sidebar admin-sidebar">
+        <nav>
+          <%= link_to "📊 Огляд", admin_root_path %>
+          <%= link_to "🖥️ Товари", admin_products_path %>
+          <%= link_to "🗂️ Категорії", admin_categories_path %>
+          <%= link_to "📦 Замовлення", admin_orders_path %>
+          <% if current_user.admin? %><%= link_to "👥 Користувачі", admin_users_path %><% end %>
+          <%= link_to "💬 Відгуки", admin_reviews_path %>
+          <%= link_to "✉️ Звернення", admin_contact_messages_path %>
+          <% if current_user.admin? %><%= link_to "📈 Звіти", admin_report_path %><% end %>
+        </nav>
+      </aside>
+      <main class="admin-main">
+        <%= render "shared/flash" %>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>

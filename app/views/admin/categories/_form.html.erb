@@ -1,0 +1,16 @@
+<%# [ВЛАСНИЙ КОД] Спільна форма категорії (local: category) %>
+<%= form_with model: [:admin, category], class: "form" do |f| %>
+  <%= render "shared/errors", record: category %>
+  <%= f.label :name, "Назва" %>
+  <%= f.text_field :name %>
+  <%= f.label :slug, "Slug (латиницею, наприклад processors)" %>
+  <%= f.text_field :slug %>
+  <%= f.label :parent_id, "Батьківська категорія" %>
+  <%= f.select :parent_id, Category.roots.ordered.where.not(id: category.id).map { |c| [c.name, c.id] }, include_blank: "— немає (коренева) —" %>
+  <%= f.label :position, "Порядок" %>
+  <%= f.number_field :position %>
+  <div class="actions">
+    <%= f.submit "Зберегти", class: "btn" %>
+    <%= link_to "Скасувати", admin_categories_path, class: "btn btn-outline" %>
+  </div>
+<% end %>

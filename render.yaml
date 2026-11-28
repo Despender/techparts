@@ -1,0 +1,12 @@
+# [ВЛАСНИЙ КОД] Опис сервісу для Render (Blueprint): вебсервіс у Docker-контейнері
+services:
+  - type: web
+    name: techparts
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "1"

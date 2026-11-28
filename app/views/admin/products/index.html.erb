@@ -1,0 +1,35 @@
+<%# [ВЛАСНИЙ КОД] Список товарів (CRUD, UC-03.4) %>
+<% content_for :title, "Товари" %>
+<div class="page-head">
+  <h1>Товари</h1>
+  <%= link_to "+ Додати товар", new_admin_product_path, class: "btn" %>
+</div>
+
+<%= form_with url: admin_products_path, method: :get, class: "inline-form" do %>
+  <%= search_field_tag :q, params[:q], placeholder: "Назва, бренд або артикул" %>
+  <%= submit_tag "Знайти", name: nil, class: "btn btn-small" %>
+<% end %>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Фото</th><th>Артикул</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Залишок</th><th>Показ</th><th></th></tr></thead>
+    <tbody>
+      <% @products.each do |product| %>
+        <tr>
+          <td class="thumb-cell"><span class="thumb"><%= product_image(product) %></span></td>
+          <td><%= product.sku %></td>
+          <td><%= product.name %></td>
+          <td><%= product.category.name %></td>
+          <td><%= price(product.price) %></td>
+          <td><%= product.stock %></td>
+          <td><%= product.published? ? "так" : "приховано" %></td>
+          <td class="row-actions">
+            <%= link_to "Редагувати", edit_admin_product_path(product) %>
+            <%= button_to "Видалити", admin_product_path(product), method: :delete, class: "link-button danger",
+                          form: { data: { turbo_confirm: "Видалити товар «#{product.name}»?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

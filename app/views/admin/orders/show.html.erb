@@ -1,0 +1,67 @@
+<%# [ВЛАСНИЙ КОД] Деталі замовлення для менеджера: оплати, зміна статусу, ТТН, історія (FR-9) %>
+<% content_for :title, "Замовлення №#{@order.id}" %>
+<h1>Замовлення №<%= @order.id %> <%= status_badge(@order) %></h1>
+
+<div class="info-grid">
+  <div>
+    <h3>Покупець</h3>
+    <p><%= @order.user.name %><br><%= @order.user.email %><br><%= @order.phone %></p>
+  </div>
+  <div>
+    <h3>Доставка й оплата</h3>
+    <p><%= @order.delivery_label %><% if @order.delivery_nova_poshta? %>: <%= @order.city %>, <%= @order.address %><% end %><br><%= @order.payment_label %></p>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Товар</th><th>Ціна</th><th>Кількість</th><th>Сума</th></tr></thead>
+    <tbody>
+      <% @order.order_items.each do |item| %>
+        <tr><td><%= item.product.name %></td><td><%= price(item.unit_price) %></td><td><%= item.quantity %></td><td><%= price(item.subtotal) %></td></tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr><th colspan="3" class="right">Доставка:</th><th><%= @order.delivery_cost.zero? ? "безкоштовно" : price(@order.delivery_cost) %></th></tr>
+      <tr><th colspan="3" class="right">Разом:</th><th><%= price(@order.total) %></th></tr>
+    </tfoot>
+  </table>
+</div>
+
+<% if @order.payments.any? %>
+  <h3>Оплати карткою</h3>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Дата</th><th>Картка</th><th>Сума</th><th>Результат</th><th>Номер операції</th></tr></thead>
+      <tbody>
+        <% @order.payments.each do |payment| %>
+          <tr>
+            <td><%= format_time(payment.created_at) %></td>
+            <td><%= payment.masked_card %></td>
+            <td><%= price(payment.amount) %></td>
+            <td><%= payment.status_label %><% if payment.error_message %><br><small class="muted"><%= payment.error_message %></small><% end %></td>
+            <td><%= payment.reference %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<h3>Змінити статус</h3>
+<%= form_with model: [:admin, @order], class: "form form-inline" do |f| %>
+  <%= f.label :status, "Статус" %>
+  <%= f.select :status, Order::STATUS_LABELS.map { |key, label| [label, key] }, selected: @order.status %>
+  <%= f.label :ttn, "Номер ТТН" %>
+  <%= f.text_field :ttn %>
+  <%= f.submit "Зберегти", class: "btn" %>
+<% end %>
+
+<h3>Історія змін статусу</h3>
+<ul class="history">
+  <% @order.status_changes.each do |change| %>
+    <li><%= format_time(change.created_at) %> — <%= change.from_label ? "#{change.from_label} → " : "" %><strong><%= change.to_label %></strong>
+      <% if change.user %><small class="muted">(<%= change.user.name %>)</small><% end %></li>
+  <% end %>
+</ul>
+<%= link_to "← До списку замовлень", admin_orders_path %>

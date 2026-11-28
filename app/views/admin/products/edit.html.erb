@@ -1,0 +1,4 @@
+<%# [ВЛАСНИЙ КОД] Редагування товару %>
+<% content_for :title, "Редагування товару" %>
+<h1>Редагування: <%= @product.name_was %></h1>
+<%= render "form", product: @product %>

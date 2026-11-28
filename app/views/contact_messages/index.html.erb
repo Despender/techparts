@@ -1,0 +1,27 @@
+<%# [ВЛАСНИЙ КОД] Звернення покупця та відповіді менеджера (FR-6) %>
+<% content_for :title, "Мої звернення" %>
+<div class="page-head">
+  <h1>Мої звернення</h1>
+  <%= link_to "+ Нове звернення", new_contact_message_path, class: "btn" %>
+</div>
+
+<% if @messages.empty? %>
+  <div class="empty">Звернень поки немає.</div>
+<% else %>
+  <% @messages.each do |message| %>
+    <article class="message-card">
+      <header>
+        <strong>№<%= message.id %> · <%= message.subject %></strong>
+        <span class="badge badge-msg-<%= message.status %>"><%= message.status_label %></span>
+        <small class="muted"><%= format_time(message.created_at) %></small>
+      </header>
+      <p><%= message.body %></p>
+      <% if message.reply.present? %>
+        <div class="message-reply">
+          <strong>Відповідь менеджера</strong> <small class="muted"><%= format_time(message.replied_at) %></small>
+          <p><%= message.reply %></p>
+        </div>
+      <% end %>
+    </article>
+  <% end %>
+<% end %>

@@ -1,0 +1,33 @@
+<%# [ВЛАСНИЙ КОД] Спільна форма створення/редагування товару (local: product) %>
+<%= form_with model: [:admin, product], class: "form", multipart: true do |f| %>
+  <%= render "shared/errors", record: product %>
+  <%= f.label :sku, "Артикул (SKU)" %>
+  <%= f.text_field :sku %>
+  <%= f.label :name, "Назва" %>
+  <%= f.text_field :name %>
+  <%= f.label :brand, "Бренд" %>
+  <%= f.text_field :brand %>
+  <%= f.label :category_id, "Категорія" %>
+  <%= f.select :category_id, category_options, include_blank: "— оберіть категорію —" %>
+  <%= f.label :price, "Ціна, ₴" %>
+  <%= f.number_field :price, step: "0.01", min: 0 %>
+  <%= f.label :stock, "Залишок на складі" %>
+  <%= f.number_field :stock, min: 0 %>
+  <%= f.label :photo, "Фото товару (JPEG, PNG або WebP, до 5 МБ)" %>
+  <% if product.photo.attached? && product.photo.persisted? %>
+    <div class="photo-preview"><%= image_tag product.photo, alt: product.name %></div>
+    <label class="checkbox"><%= check_box_tag "product[remove_photo]", "1", false %> Видалити поточне фото</label>
+  <% end %>
+  <%= f.file_field :photo, accept: "image/jpeg,image/png,image/webp" %>
+  <%= f.label :image_url, "Або посилання на фото в інтернеті (необов'язково)" %>
+  <%= f.text_field :image_url, placeholder: "https://…" %>
+  <%= f.label :description, "Опис" %>
+  <%= f.text_area :description, rows: 4 %>
+  <%= f.label :specs_text, "Характеристики (по одній на рядок у форматі «ключ: значення»)" %>
+  <%= f.text_area :specs_text, rows: 6, placeholder: "socket: AM5\nmemory_type: DDR5\ncores: 6 / 12" %>
+  <label class="checkbox"><%= f.check_box :published %> Показувати в каталозі</label>
+  <div class="actions">
+    <%= f.submit "Зберегти", class: "btn" %>
+    <%= link_to "Скасувати", admin_products_path, class: "btn btn-outline" %>
+  </div>
+<% end %>

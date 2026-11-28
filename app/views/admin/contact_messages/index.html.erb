@@ -1,0 +1,29 @@
+<%# [ВЛАСНИЙ КОД] Список звернень із фільтром за статусом (FR-6) %>
+<% content_for :title, "Звернення" %>
+<h1>Звернення покупців</h1>
+
+<div class="tabs">
+  <%= link_to "Усі", admin_contact_messages_path, class: ("active" unless params[:status].present?) %>
+  <% ContactMessage::STATUS_LABELS.each do |key, label| %>
+    <%= link_to label, admin_contact_messages_path(status: key), class: ("active" if params[:status] == key) %>
+  <% end %>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>№</th><th>Дата</th><th>Від кого</th><th>Тема</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+      <% @messages.each do |message| %>
+        <tr>
+          <td><%= message.id %></td>
+          <td><%= format_time(message.created_at) %></td>
+          <td><%= message.name %><br><small class="muted"><%= message.email %><%= " · покупець" if message.user %></small></td>
+          <td><%= message.subject %></td>
+          <td><span class="badge badge-msg-<%= message.status %>"><%= message.status_label %></span></td>
+          <td><%= link_to "Відкрити", admin_contact_message_path(message) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if @messages.empty? %><p class="muted">Звернень немає.</p><% end %>

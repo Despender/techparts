@@ -1,0 +1,2 @@
+# [ГЕНЕРОВАНО] rails new
+# See https://www.robotstxt.org/robotstxt.html

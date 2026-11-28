@@ -1,0 +1,75 @@
+<%# [ГЕНЕРОВАНО] каркас layout (rails new); [ВЛАСНЕ] — шапка, меню категорій, підвал (SRS 4.1.1) %>
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <title><%= content_for?(:title) ? "#{yield(:title)} — TechParts" : "TechParts — інтернет-магазин комп'ютерних комплектуючих" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container header-row">
+        <%= link_to root_path, class: "logo" do %>Tech<span>Parts</span><% end %>
+
+        <%= form_with url: products_path, method: :get, class: "search" do %>
+          <%= search_field_tag :q, params[:q], placeholder: "Пошук за назвою, брендом чи артикулом…", "aria-label": "Пошук" %>
+          <%= submit_tag "Знайти", name: nil, class: "btn" %>
+        <% end %>
+
+        <nav class="header-nav" aria-label="Користувач">
+          <%= link_to "✉ Зв'язок", contacts_path %>
+          <%= link_to "♥ Бажане", wishlist_items_path %>
+          <%= link_to cart_path, class: "cart-link" do %>
+            🛒 Кошик<% if cart_items_count.positive? %> <span class="count"><%= cart_items_count %></span><% end %>
+          <% end %>
+          <% if logged_in? %>
+            <% if current_user.staff? %><%= link_to "⚙ Адмін-панель", admin_root_path %><% end %>
+            <%= link_to "📦 Замовлення", orders_path %>
+            <%= link_to "💬 Звернення", contact_messages_path %>
+            <span class="user-name">👤 <%= current_user.name %></span>
+            <%= button_to "Вийти", logout_path, method: :delete, class: "link-button" %>
+          <% else %>
+            <%= link_to "Увійти", login_path %>
+            <%= link_to "Реєстрація", register_path, class: "btn btn-small" %>
+          <% end %>
+        </nav>
+      </div>
+      <nav class="category-bar" aria-label="Категорії">
+        <div class="container">
+          <% root_categories.each do |category| %>
+            <%= link_to category.name, products_path(category_id: category.id) %>
+          <% end %>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <%= render "shared/flash" %>
+      <%= yield %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h4>TechParts</h4>
+          <p>Комп'ютерні комплектуючі для збірки та апгрейду ПК.</p>
+        </div>
+        <div>
+          <h4>Контакти</h4>
+          <p>📞 0 800 123 456 (безкоштовно)<br>✉ info@techparts.ua<br>Пн–Нд: 9:00–20:00<br>
+            <%= link_to "Написати нам →", contacts_path %></p>
+        </div>
+        <div>
+          <h4>Доставка й оплата</h4>
+          <p>«Нова пошта» — <%= Order::NOVA_POSHTA_PRICE %> ₴, безкоштовно від <%= price(Order::FREE_DELIVERY_FROM) %>; самовивіз — безкоштовно.<br>
+            Оплата карткою на сайті або під час отримання.</p>
+        </div>
+      </div>
+      <p class="copyright">© <%= Date.current.year %> TechParts — навчальний MVP на Ruby on Rails</p>
+    </footer>
+  </body>
+</html>

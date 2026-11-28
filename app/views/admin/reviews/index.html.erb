@@ -1,0 +1,28 @@
+<%# [ВЛАСНИЙ КОД] Модерація відгуків (FR-4.2) %>
+<% content_for :title, "Відгуки" %>
+<h1>Відгуки</h1>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Товар</th><th>Автор</th><th>Оцінка</th><th>Відгук</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+      <% @reviews.each do |review| %>
+        <tr>
+          <td><%= review.product.name %></td>
+          <td><%= review.user.name %></td>
+          <td><%= stars(review.rating) %></td>
+          <td><%= review.body %></td>
+          <td><%= review.approved? ? "опубліковано" : "очікує" %></td>
+          <td class="row-actions">
+            <% if review.approved? %>
+              <%= button_to "Приховати", admin_review_path(review), method: :patch, params: { review: { approved: false } }, class: "link-button" %>
+            <% else %>
+              <%= button_to "Схвалити", admin_review_path(review), method: :patch, params: { review: { approved: true } }, class: "link-button" %>
+            <% end %>
+            <%= button_to "Видалити", admin_review_path(review), method: :delete, class: "link-button danger" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if @reviews.empty? %><p class="muted">Відгуків поки немає.</p><% end %>

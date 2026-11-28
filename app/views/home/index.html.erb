@@ -1,0 +1,38 @@
+<%# [ВЛАСНИЙ КОД] Головна сторінка: банер акцій, категорії, «Новинки», «Популярні товари» %>
+<% content_for :title, "Головна" %>
+
+<section class="hero">
+  <div>
+    <h1>Збери свій ідеальний ПК</h1>
+    <p>Процесори, відеокарти, материнські плати та інші комплектуючі з перевіркою сумісності.<br>
+       <strong>Акція тижня:</strong> безкоштовна доставка Новою поштою від 5 000 ₴.</p>
+    <%= link_to "Перейти до каталогу", products_path, class: "btn btn-light" %>
+  </div>
+  <div class="hero-icon" aria-hidden="true">🖥️</div>
+</section>
+
+<section>
+  <h2>Категорії</h2>
+  <div class="tiles">
+    <% root_categories.each do |category| %>
+      <%= link_to products_path(category_id: category.id), class: "tile" do %>
+        <span class="tile-icon"><%= ApplicationHelper::PART_ICONS.fetch(category.slug, "📦") %></span>
+        <%= category.name %>
+      <% end %>
+    <% end %>
+  </div>
+</section>
+
+<section>
+  <h2>Новинки</h2>
+  <div class="grid">
+    <%= render partial: "shared/product_card", collection: @new_products, as: :product %>
+  </div>
+</section>
+
+<section>
+  <h2>Популярні товари</h2>
+  <div class="grid">
+    <%= render partial: "shared/product_card", collection: @popular_products, as: :product %>
+  </div>
+</section>

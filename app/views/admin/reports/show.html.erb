@@ -1,0 +1,55 @@
+<%# [ВЛАСНИЙ КОД] Звіти: продажі за період, популярні товари, залишки; експорт у CSV (FR-4.5) %>
+<% content_for :title, "Звіти" %>
+<h1>Звіти</h1>
+
+<%= form_with url: admin_report_path, method: :get, class: "inline-form" do %>
+  <%= label_tag :from, "З" %>
+  <%= date_field_tag :from, @from %>
+  <%= label_tag :to, "По" %>
+  <%= date_field_tag :to, @to %>
+  <%= submit_tag "Сформувати", name: nil, class: "btn btn-small" %>
+  <%= link_to "⬇ Експорт у CSV", admin_report_path(format: :csv, from: @from, to: @to), class: "btn btn-small btn-outline" %>
+<% end %>
+
+<div class="stats">
+  <div class="stat"><strong><%= @orders_count %></strong> замовлень за період</div>
+  <div class="stat"><strong><%= price(@revenue) %></strong> виручка (без скасованих)</div>
+</div>
+
+<h2>Продажі за днями</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Дата</th><th>Сума</th></tr></thead>
+    <tbody>
+      <% @sales_by_day.each do |day, sum| %>
+        <tr><td><%= day %></td><td><%= price(sum) %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if @sales_by_day.empty? %><p class="muted">За вибраний період продажів немає.</p><% end %>
+
+<h2>Популярні товари</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Артикул</th><th>Назва</th><th>Продано, шт.</th></tr></thead>
+    <tbody>
+      <% @top_products.each do |product, qty| %>
+        <% next unless product %>
+        <tr><td><%= product.sku %></td><td><%= product.name %></td><td><%= qty %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<h2>Залишки (5 шт. і менше)</h2>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Артикул</th><th>Назва</th><th>Залишок</th></tr></thead>
+    <tbody>
+      <% @low_stock.each do |product| %>
+        <tr><td><%= product.sku %></td><td><%= link_to product.name, edit_admin_product_path(product) %></td><td><%= product.stock %></td></tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,16 @@
+<%# [ВЛАСНИЙ КОД] Список бажань (UC-04.2) %>
+<% content_for :title, "Список бажань" %>
+<h1>Список бажань</h1>
+
+<% if @items.empty? %>
+  <div class="empty">Список бажань порожній. <%= link_to "Перейти до каталогу", products_path %></div>
+<% else %>
+  <div class="grid">
+    <% @items.each do |item| %>
+      <div>
+        <%= render "shared/product_card", product: item.product %>
+        <%= button_to "Видалити зі списку", wishlist_item_path(item), method: :delete, class: "btn btn-small btn-outline btn-block" %>
+      </div>
+    <% end %>
+  </div>
+<% end %>

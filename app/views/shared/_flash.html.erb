@@ -1,0 +1,4 @@
+<%# [ВЛАСНИЙ КОД] Повідомлення flash (notice / alert / warning) %>
+<% flash.each do |type, message| %>
+  <div class="flash flash-<%= type %>" role="alert"><%= message %></div>
+<% end %>

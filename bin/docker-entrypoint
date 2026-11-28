@@ -1,0 +1,6 @@
+#!/bin/sh
+# [ВЛАСНИЙ КОД] Запуск контейнера: міграції, демонстраційні дані, вебсервер
+set -e
+ruby bin/rails db:prepare
+ruby bin/rails db:seed
+exec ruby bin/rails server -b 0.0.0.0 -p "${PORT:-10000}"

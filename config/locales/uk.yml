@@ -1,0 +1,98 @@
+# [ВЛАСНИЙ КОД] Українські повідомлення валідації та назви атрибутів моделей
+uk:
+  errors:
+    format: "%{attribute} %{message}"
+    messages:
+      blank: "не може бути порожнім"
+      present: "має бути порожнім"
+      empty: "не може бути порожнім"
+      required: "має бути вказано"
+      taken: "вже використовується"
+      invalid: "має неправильний формат"
+      inclusion: "має недопустиме значення"
+      exclusion: "зарезервовано"
+      confirmation: "не збігається з полем «%{attribute}»"
+      accepted: "має бути прийнято"
+      too_short: "закороткий (мінімум %{count} символів)"
+      too_long: "задовгий (максимум %{count} символів)"
+      wrong_length: "має містити %{count} символів"
+      not_a_number: "має бути числом"
+      not_an_integer: "має бути цілим числом"
+      greater_than: "має бути більшим за %{count}"
+      greater_than_or_equal_to: "має бути не менше ніж %{count}"
+      less_than: "має бути меншим за %{count}"
+      less_than_or_equal_to: "має бути не більше ніж %{count}"
+      equal_to: "має дорівнювати %{count}"
+      other_than: "має відрізнятися від %{count}"
+      password_too_long: "задовгий (максимум 72 байти)"
+      record_invalid: "Помилка валідації: %{errors}"
+  activerecord:
+    errors:
+      messages:
+        record_invalid: "Помилка валідації: %{errors}"
+        required: "має бути вказано"
+        restrict_dependent_destroy:
+          has_one: "Неможливо видалити запис, оскільки існує залежний %{record}"
+          has_many: "Неможливо видалити запис, оскільки існують залежні записи (%{record})"
+    models:
+      user: "Користувач"
+      product: "Товар"
+      category: "Категорія"
+      order: "Замовлення"
+      review: "Відгук"
+      payment: "Оплата"
+      contact_message: "Звернення"
+    attributes:
+      user:
+        name: "Ім'я"
+        email: "E-mail"
+        phone: "Телефон"
+        password: "Пароль"
+        password_confirmation: "Підтвердження пароля"
+        role: "Роль"
+      category:
+        name: "Назва"
+        slug: "Slug"
+        parent: "Батьківська категорія"
+        parent_id: "Батьківська категорія"
+        position: "Порядок"
+      product:
+        sku: "Артикул (SKU)"
+        name: "Назва"
+        brand: "Бренд"
+        price: "Ціна"
+        stock: "Залишок"
+        category: "Категорія"
+        category_id: "Категорія"
+        description: "Опис"
+        image_url: "Посилання на фото"
+        published: "Опубліковано"
+        photo: "Фото"
+      order:
+        recipient_name: "Ім'я отримувача"
+        phone: "Телефон"
+        city: "Місто"
+        address: "Відділення або адреса"
+        delivery_type: "Доставка"
+        payment_method: "Оплата"
+        ttn: "ТТН"
+        total: "Сума"
+        delivery_cost: "Вартість доставки"
+      review:
+        rating: "Оцінка"
+        body: "Текст відгуку"
+        user_id: "Покупець"
+      cart_item:
+        quantity: "Кількість"
+      payment:
+        amount: "Сума"
+        card_brand: "Платіжна система"
+        card_last4: "Останні цифри картки"
+        reference: "Номер операції"
+      contact_message:
+        name: "Ім'я"
+        email: "E-mail"
+        subject: "Тема"
+        body: "Повідомлення"
+        reply: "Відповідь"
+        status: "Статус"

@@ -1,0 +1,19 @@
+<%# [ВЛАСНИЙ КОД] Картка товару в каталозі (local: product) %>
+<article class="card product-card">
+  <%= link_to product_path(product), class: "card-image" do %>
+    <%= product_image(product) %>
+  <% end %>
+  <div class="card-body">
+    <small class="muted"><%= product.brand %> · <%= product.category.name %></small>
+    <h3><%= link_to product.name, product_path(product) %></h3>
+    <div class="price"><%= price(product.price) %></div>
+    <%= stock_label(product) %>
+  </div>
+  <div class="card-actions">
+    <% if product.available? %>
+      <%= button_to "У кошик", cart_items_path, params: { product_id: product.id }, class: "btn btn-block" %>
+    <% else %>
+      <button class="btn btn-block" disabled>Немає в наявності</button>
+    <% end %>
+  </div>
+</article>

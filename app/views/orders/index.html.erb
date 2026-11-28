@@ -1,0 +1,28 @@
+<%# [ВЛАСНИЙ КОД] Історія замовлень покупця (FR-3.12) %>
+<% content_for :title, "Мої замовлення" %>
+<h1>Мої замовлення</h1>
+
+<% if @orders.empty? %>
+  <div class="empty">У вас ще немає замовлень. <%= link_to "Перейти до каталогу", products_path %></div>
+<% else %>
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>№</th><th>Дата</th><th>Позицій</th><th>Сума</th><th>Статус</th><th></th></tr></thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td>#<%= order.id %></td>
+            <td><%= format_time(order.created_at) %></td>
+            <td><%= order.order_items.sum(&:quantity) %></td>
+            <td><%= price(order.total) %></td>
+            <td><%= status_badge(order) %></td>
+            <td>
+              <%= link_to "Детальніше", order_path(order) %>
+              <% if order.awaiting_card_payment? %> · <%= link_to "Оплатити", new_order_payment_path(order) %><% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>

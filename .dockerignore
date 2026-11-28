@@ -1,0 +1,9 @@
+# [ВЛАСНИЙ КОД] Файли, які не потрапляють в образ Docker
+.git
+.github
+log/*
+tmp/*
+storage/*
+db/*.sqlite3*
+public/assets
+docs

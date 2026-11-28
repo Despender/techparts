@@ -1,0 +1,27 @@
+<%# [ВЛАСНИЙ КОД] Користувачі й ролі (лише адміністратор) %>
+<% content_for :title, "Користувачі" %>
+<h1>Користувачі</h1>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Ім'я</th><th>E-mail</th><th>Телефон</th><th>Роль</th></tr></thead>
+    <tbody>
+      <% @users.each do |user| %>
+        <tr>
+          <td><%= user.name %></td>
+          <td><%= user.email %></td>
+          <td><%= user.phone %></td>
+          <td>
+            <% if user == current_user %>
+              <%= user.role_label %> <small class="muted">(це ви)</small>
+            <% else %>
+              <%= form_with model: [:admin, user], class: "inline-form" do |f| %>
+                <%= f.select :role, User::ROLE_LABELS.map { |key, label| [label, key] }, selected: user.role %>
+                <%= f.submit "Змінити", class: "btn btn-small btn-outline" %>
+              <% end %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

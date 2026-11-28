@@ -1,0 +1,32 @@
+# [ВЛАСНИЙ КОД] Безперервна інтеграція: на кожен push і pull request запускаються всі тести
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+    steps:
+      - name: Отримати код
+        uses: actions/checkout@v4
+
+      - name: Встановити Ruby 3.3
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+
+      - name: Встановити залежності
+        run: |
+          bundle lock --add-platform x86_64-linux
+          bundle install --jobs 4 --retry 3
+
+      - name: Підготувати базу даних
+        run: ruby bin/rails db:schema:load
+
+      - name: Запустити тести
+        run: ruby bin/rails test

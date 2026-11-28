@@ -1,0 +1,19 @@
+<%# [ВЛАСНИЙ КОД] Дерево категорій для бічної панелі (local: active) %>
+<h3>Категорії</h3>
+<ul class="category-tree">
+  <li><%= link_to "Усі товари", products_path, class: ("active" if active.nil?) %></li>
+  <% root_categories.each do |category| %>
+    <li>
+      <%= link_to category.name, products_path(category_id: category.id),
+                  class: ("active" if active && active.id == category.id) %>
+      <% if category.children.any? %>
+        <ul>
+          <% category.children.sort_by(&:position).each do |child| %>
+            <li><%= link_to child.name, products_path(category_id: child.id),
+                            class: ("active" if active && active.id == child.id) %></li>
+          <% end %>
+        </ul>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

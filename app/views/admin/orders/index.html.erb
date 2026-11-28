@@ -1,0 +1,30 @@
+<%# [ВЛАСНИЙ КОД] Список замовлень з фільтром за статусом (UC-03.5) %>
+<% content_for :title, "Замовлення" %>
+<h1>Замовлення</h1>
+
+<div class="tabs">
+  <%= link_to "Усі", admin_orders_path, class: ("active" unless params[:status].present?) %>
+  <% Order::STATUS_LABELS.each do |key, label| %>
+    <%= link_to label, admin_orders_path(status: key), class: ("active" if params[:status] == key) %>
+  <% end %>
+</div>
+
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>№</th><th>Дата</th><th>Покупець</th><th>Доставка</th><th>Сума</th><th>Статус</th><th></th></tr></thead>
+    <tbody>
+      <% @orders.each do |order| %>
+        <tr>
+          <td>#<%= order.id %></td>
+          <td><%= format_time(order.created_at) %></td>
+          <td><%= order.user.name %></td>
+          <td><%= order.delivery_label %></td>
+          <td><%= price(order.total) %></td>
+          <td><%= status_badge(order) %></td>
+          <td><%= link_to "Відкрити", admin_order_path(order) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if @orders.empty? %><p class="muted">Замовлень немає.</p><% end %>

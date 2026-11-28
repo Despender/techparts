@@ -1,0 +1,12 @@
+<%# [ВЛАСНИЙ КОД] Пагінація каталогу (не більше 24 товарів на сторінці, FR-3.1) %>
+<% if @total_pages > 1 %>
+  <nav class="pagination" aria-label="Сторінки">
+    <% (1..@total_pages).each do |n| %>
+      <% if n == @page %>
+        <span class="current"><%= n %></span>
+      <% else %>
+        <%= link_to n, products_path(request.query_parameters.merge("page" => n)) %>
+      <% end %>
+    <% end %>
+  </nav>
+<% end %>

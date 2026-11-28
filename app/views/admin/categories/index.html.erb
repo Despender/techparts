@@ -1,0 +1,25 @@
+<%# [ВЛАСНИЙ КОД] Список категорій (CRUD) %>
+<% content_for :title, "Категорії" %>
+<div class="page-head">
+  <h1>Категорії</h1>
+  <%= link_to "+ Додати категорію", new_admin_category_path, class: "btn" %>
+</div>
+<div class="table-wrap">
+  <table class="table">
+    <thead><tr><th>Назва</th><th>Slug</th><th>Порядок</th><th></th></tr></thead>
+    <tbody>
+      <% @categories.each do |category| %>
+        <tr>
+          <td><%= category.full_name %></td>
+          <td><%= category.slug %></td>
+          <td><%= category.position %></td>
+          <td class="row-actions">
+            <%= link_to "Редагувати", edit_admin_category_path(category) %>
+            <%= button_to "Видалити", admin_category_path(category), method: :delete, class: "link-button danger",
+                          form: { data: { turbo_confirm: "Видалити категорію «#{category.name}»?" } } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

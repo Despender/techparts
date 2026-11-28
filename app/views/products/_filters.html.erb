@@ -1,0 +1,30 @@
+<%# [ВЛАСНИЙ КОД] Блок фільтрів: ціна, бренд, наявність, характеристики, сортування + кнопка скидання %>
+<h3>Фільтри</h3>
+<%= form_with url: products_path, method: :get, class: "filters" do %>
+  <% if @category %><%= hidden_field_tag :category_id, @category.id %><% end %>
+  <% if params[:q].present? %><%= hidden_field_tag :q, params[:q] %><% end %>
+
+  <label>Ціна, ₴</label>
+  <div class="range">
+    <%= number_field_tag :price_min, params[:price_min], min: 0, step: 1, placeholder: "від" %>
+    <%= number_field_tag :price_max, params[:price_max], min: 0, step: 1, placeholder: "до" %>
+  </div>
+
+  <label for="brand">Бренд</label>
+  <%= select_tag :brand, options_for_select([["Усі бренди", ""]] + @brands.map { |b| [b, b] }, params[:brand]) %>
+
+  <% @spec_options.each do |key, values| %>
+    <label for="spec_<%= key %>"><%= Product.spec_label(key) %></label>
+    <%= select_tag "spec[#{key}]", options_for_select([["Будь-який", ""]] + values.map { |v| [v, v] }, @spec_filters[key]), id: "spec_#{key}" %>
+  <% end %>
+
+  <label class="checkbox">
+    <%= check_box_tag :in_stock, "1", params[:in_stock] == "1" %> Лише в наявності
+  </label>
+
+  <label for="sort">Сортування</label>
+  <%= select_tag :sort, options_for_select(ProductsController::SORTS.map { |k, v| [v, k] }, params[:sort]), include_blank: "За назвою" %>
+
+  <%= submit_tag "Застосувати", name: nil, class: "btn btn-block" %>
+  <%= link_to "Скинути фільтри", products_path(category_id: @category&.id, q: params[:q].presence), class: "reset-link" %>
+<% end %>

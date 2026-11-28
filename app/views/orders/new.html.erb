@@ -1,0 +1,63 @@
+<%# [ВЛАСНИЙ КОД] Оформлення замовлення: доставка (самовивіз / Нова пошта) з розрахунком вартості та спосіб оплати (FR-7, FR-8) %>
+<% content_for :title, "Оформлення замовлення" %>
+<h1>Оформлення замовлення</h1>
+
+<% items_total = @cart.total %>
+<% current_delivery = Order.delivery_cost_for(@order.delivery_type, items_total) %>
+<div class="checkout" data-checkout
+     data-items-total="<%= items_total.to_f %>"
+     data-delivery-price="<%= Order::NOVA_POSHTA_PRICE %>"
+     data-free-from="<%= Order::FREE_DELIVERY_FROM %>">
+  <%= form_with model: @order, class: "form" do |f| %>
+    <%= render "shared/errors", record: @order %>
+
+    <h3>1. Отримувач</h3>
+    <%= f.label :recipient_name, "Ім'я та прізвище" %>
+    <%= f.text_field :recipient_name, autocomplete: "name" %>
+    <%= f.label :phone, "Телефон" %>
+    <%= f.telephone_field :phone, autocomplete: "tel" %>
+
+    <h3>2. Доставка</h3>
+    <label class="radio option">
+      <%= f.radio_button :delivery_type, "nova_poshta" %>
+      <span><strong>«Нова пошта»</strong>, доставка у відділення —
+        <%= Order::NOVA_POSHTA_PRICE %> ₴, безкоштовно від <%= price(Order::FREE_DELIVERY_FROM) %></span>
+    </label>
+    <label class="radio option">
+      <%= f.radio_button :delivery_type, "pickup" %>
+      <span><strong>Самовивіз</strong> з магазину — безкоштовно</span>
+    </label>
+    <div data-np-only>
+      <%= f.label :city, "Місто" %>
+      <%= f.text_field :city, placeholder: "Київ" %>
+      <%= f.label :address, "Номер або адреса відділення" %>
+      <%= f.text_field :address, placeholder: "Відділення №12" %>
+    </div>
+
+    <h3>3. Оплата</h3>
+    <label class="radio option">
+      <%= f.radio_button :payment_method, "card" %>
+      <span><strong>Банківською карткою</strong> на сайті (Visa, Mastercard)</span>
+    </label>
+    <label class="radio option">
+      <%= f.radio_button :payment_method, "cash_on_delivery" %>
+      <span><strong>Під час отримання</strong> (готівкою або карткою)</span>
+    </label>
+
+    <%= f.submit "Підтвердити замовлення", class: "btn btn-block" %>
+  <% end %>
+
+  <aside class="summary">
+    <h3>Ваше замовлення</h3>
+    <ul>
+      <% @cart.cart_items.includes(:product).each do |item| %>
+        <li><span><%= item.product.name %> × <%= item.quantity %></span> <strong><%= price(item.subtotal) %></strong></li>
+      <% end %>
+    </ul>
+    <p class="summary-row"><span>Товари:</span> <strong><%= price(items_total) %></strong></p>
+    <p class="summary-row"><span>Доставка:</span>
+      <strong data-delivery-cost><%= current_delivery.zero? ? "безкоштовно" : price(current_delivery) %></strong></p>
+    <p class="total">Разом: <span data-order-total><%= price(items_total + current_delivery) %></span></p>
+    <%= link_to "← Назад до кошика", cart_path %>
+  </aside>
+</div>

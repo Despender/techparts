@@ -1,0 +1,26 @@
+<%# [ВЛАСНИЙ КОД] Форма зворотного зв'язку (FR-6) %>
+<% content_for :title, "Зворотний зв'язок" %>
+<h1>Зворотний зв'язок</h1>
+
+<div class="checkout">
+  <%= form_with model: @message, class: "form" do |f| %>
+    <%= render "shared/errors", record: @message %>
+    <%= f.label :name, "Ваше ім'я" %>
+    <%= f.text_field :name, autocomplete: "name" %>
+    <%= f.label :email, "E-mail для відповіді" %>
+    <%= f.email_field :email, autocomplete: "email" %>
+    <%= f.label :subject, "Тема" %>
+    <%= f.select :subject, ContactMessage::SUBJECTS %>
+    <%= f.label :body, "Повідомлення" %>
+    <%= f.text_area :body, rows: 6, placeholder: "Наприклад: чи підійде процесор Ryzen 5 7600 до плати MSI B550?" %>
+    <%= f.submit "Надіслати звернення", class: "btn" %>
+  <% end %>
+
+  <aside class="summary">
+    <h3>Контакти магазину</h3>
+    <p>📞 0 800 123 456 (безкоштовно)<br>✉ info@techparts.ua<br>Пн–Нд: 9:00–20:00</p>
+    <p class="muted">Менеджер відповідає протягом робочого дня.
+      <% if logged_in? %>Відповідь з'явиться в розділі <%= link_to "«Мої звернення»", contact_messages_path %>.
+      <% else %>Щоб бачити відповіді на сайті, <%= link_to "увійдіть", login_path %> перед надсиланням.<% end %></p>
+  </aside>
+</div>

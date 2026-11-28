@@ -1,0 +1,29 @@
+<%# [ВЛАСНИЙ КОД] Каталог: бічна панель (дерево категорій + фільтри) і сітка товарів, пагінація 24 на сторінку %>
+<% content_for :title, (@category ? @category.name : "Каталог") %>
+
+<div class="catalog">
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle-input">
+  <label for="sidebar-toggle" class="sidebar-toggle-btn">☰ Категорії та фільтри</label>
+
+  <aside class="sidebar">
+    <%= render "shared/category_tree", active: @category %>
+    <%= render "products/filters" %>
+  </aside>
+
+  <section class="catalog-main">
+    <h1>
+      <%= @category ? @category.name : "Каталог товарів" %>
+      <% if params[:q].present? %><small class="muted">— пошук «<%= params[:q] %>»</small><% end %>
+    </h1>
+    <p class="muted">Знайдено товарів: <%= @total_count %></p>
+
+    <% if @products.any? %>
+      <div class="grid">
+        <%= render partial: "shared/product_card", collection: @products, as: :product %>
+      </div>
+      <%= render "products/pagination" %>
+    <% else %>
+      <div class="empty">За вашим запитом нічого не знайдено. Спробуйте змінити фільтри.</div>
+    <% end %>
+  </section>
+</div>

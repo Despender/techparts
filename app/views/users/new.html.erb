@@ -1,0 +1,20 @@
+<%# [ВЛАСНИЙ КОД] Форма реєстрації: ім'я, e-mail, телефон, пароль, підтвердження пароля (FR-1.1) %>
+<% content_for :title, "Реєстрація" %>
+<div class="auth-box">
+  <h1>Реєстрація</h1>
+  <%= form_with model: @user, class: "form" do |f| %>
+    <%= render "shared/errors", record: @user %>
+    <%= f.label :name, "Ім'я" %>
+    <%= f.text_field :name, autofocus: true %>
+    <%= f.label :email, "E-mail" %>
+    <%= f.email_field :email %>
+    <%= f.label :phone, "Телефон" %>
+    <%= f.telephone_field :phone, placeholder: "+380501234567" %>
+    <%= f.label :password, "Пароль (мінімум 8 символів, літери й цифри)" %>
+    <%= f.password_field :password, autocomplete: "new-password" %>
+    <%= f.label :password_confirmation, "Підтвердження пароля" %>
+    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+    <%= f.submit "Створити акаунт", class: "btn btn-block" %>
+  <% end %>
+  <p class="muted">Вже є акаунт? <%= link_to "Увійти", login_path %></p>
+</div>
