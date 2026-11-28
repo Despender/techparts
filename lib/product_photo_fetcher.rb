@@ -44,8 +44,10 @@ class ProductPhotoFetcher
     "cooling" => ["CPU cooler", "CPU heatsink fan"]
   }.freeze
 
-  def initialize(output: $stdout)
+  # offline: true — лише прикріпити фото з кешу db/seed_images, нічого не завантажувати
+  def initialize(output: $stdout, offline: false)
     @output = output
+    @offline = offline
     @last_request_at = nil
     FileUtils.mkdir_p(CACHE_DIR)
     @sources = File.exist?(SOURCES) ? JSON.parse(File.read(SOURCES)) : {}
@@ -96,6 +98,8 @@ class ProductPhotoFetcher
   end
 
   def download_for(product, queries)
+    return if @offline
+
     all_queries = Array(queries) + CATEGORY_FALLBACK.fetch(product.category.root.slug, [])
     image = nil
     all_queries.each do |query|

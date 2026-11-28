@@ -50,9 +50,15 @@ ruby bin/rails test
 | Адміністрування й звіти (FR-10) | `Admin::UsersController`, `Admin::ReportsController` |
 
 ## Розгортання на Render
-Репозиторій містить `Dockerfile`, `bin/docker-entrypoint` і `render.yaml`. На Render: New → Blueprint →
-вибрати репозиторій GitHub; змінна `SECRET_KEY_BASE` генерується автоматично. Під час запуску контейнер
-виконує міграції та `db:seed`.
+Репозиторій містить `Dockerfile`, `bin/docker-entrypoint` і `render.yaml` (Blueprint).
+1. Залити зміни на GitHub (`git push`).
+2. На https://dashboard.render.com: **New → Blueprint** → підключити GitHub і репозиторій `techparts` → гілка `main` → **Deploy Blueprint**.
+3. Render збирає образ Docker (`bundle install`, `assets:precompile`), а під час запуску контейнер виконує
+   `db:prepare` і `db:seed` (фото беруться з `db/seed_images`, змінна `PHOTOS=cache`) та запускає Puma.
+4. Застосунок доступний за адресою виду `https://techparts-xxxx.onrender.com`; кожен push у `main` розгортається автоматично.
+
+Обмеження безкоштовного плану: сервіс «засинає» після 15 хв без запитів (перший запит — близько хвилини),
+файлова система тимчасова, тож база SQLite відновлюється з демонстраційних даних після кожного перезапуску.
 
 ## Структура та походження коду
 Кожен файл має в першому рядку позначку `[ГЕНЕРОВАНО]` (каркас, який створюють генератори Rails)

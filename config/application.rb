@@ -17,7 +17,7 @@ module TechParts
     config.load_defaults 7.2
 
     # [ВЛАСНЕ]
-    config.time_zone = "Kyiv"
+    config.time_zone = "Europe/Kyiv" # ідентифікатор IANA: є і в tzinfo-data (Windows), і в tzdata (Linux)
     config.i18n.default_locale = :uk
     config.i18n.available_locales = %i[uk en]
     config.i18n.fallbacks = [:en]

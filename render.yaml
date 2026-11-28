@@ -10,3 +10,6 @@ services:
         generateValue: true
       - key: RAILS_SERVE_STATIC_FILES
         value: "1"
+      # Фото товарів беруться лише з db/seed_images (без звернень до Wikimedia під час запуску)
+      - key: PHOTOS
+        value: cache

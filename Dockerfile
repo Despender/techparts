@@ -12,7 +12,10 @@ ENV RAILS_ENV=production \
 
 # Спочатку лише Gemfile — шар із гемами кешується між збірками
 COPY Gemfile Gemfile.lock ./
-RUN bundle lock --add-platform x86_64-linux && bundle install
+# Та сама версія Bundler, якою створено Gemfile.lock (рядок BUNDLED WITH)
+RUN gem install bundler -v "$(tail -n 1 Gemfile.lock | tr -d ' ')" --no-document && \
+    bundle lock --add-platform x86_64-linux && \
+    bundle install
 
 COPY . .
 RUN mkdir -p storage tmp log

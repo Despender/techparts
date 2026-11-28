@@ -1,7 +1,7 @@
 # [ГЕНЕРОВАНО] каркас seeds.rb (rails new); [ВЛАСНЕ] — демонстраційні дані магазину.
 # Запуск: bin/rails db:seed (безпечно запускати повторно — використовується find_or_create_by!)
 # Фото товарів завантажуються з Wikimedia Commons (див. lib/product_photo_fetcher.rb);
-# щоб пропустити завантаження, запустіть: PHOTOS=0 bin/rails db:seed
+# PHOTOS=0 — без фото; PHOTOS=cache — лише фото, вже збережені в db/seed_images (так працює Render)
 require_relative "../lib/product_photo_fetcher"
 
 puts "Користувачі…"
@@ -179,7 +179,7 @@ if ENV["PHOTOS"] == "0"
   puts "Фото товарів пропущено (PHOTOS=0)."
 else
   puts "Фото товарів (Wikimedia Commons)…"
-  fetcher = ProductPhotoFetcher.new
+  fetcher = ProductPhotoFetcher.new(offline: ENV["PHOTOS"] == "cache")
   Product.includes(category: :parent).with_attached_photo.find_each do |product|
     fetcher.attach(product, PHOTO_QUERIES[product.sku])
   end
