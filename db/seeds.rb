@@ -107,20 +107,28 @@ PHOTO_QUERIES = {
   "GPU-RTX4060" => ["GeForce RTX 4060", "GeForce RTX 40"], "GPU-RTX4060TI" => ["RTX 4060 Ti", "GeForce RTX 40", "GeForce RTX 30", "GeForce RTX"],
   "GPU-RTX4070S" => ["RTX 4070 Super", "GeForce RTX 4070"], "GPU-RX7600" => ["Radeon RX 7600", "Radeon RX 7000", "Radeon RX 6600", "Radeon RX"],
   "GPU-RX7800XT" => ["Radeon RX 7800 XT", "Radeon RX 6800", "Radeon RX", "AMD Radeon graphics"],
-  "MB-B650-TUF" => ["TUF Gaming B650", "AM5 motherboard", "ASUS TUF Gaming motherboard"], "MB-B550-MSI" => ["MSI B550", "AM4 motherboard"],
-  "MB-B760M-GB" => ["B760 motherboard", "LGA 1700 motherboard", "Gigabyte motherboard"], "MB-Z790-MSI" => ["Z790 motherboard", "MSI Z690", "MSI motherboard"],
-  "MB-A620M-ASR" => ["A620 motherboard", "AM5 motherboard", "ASRock motherboard"],
+  "MB-B650-TUF" => ["TUF Gaming B650", "B650 motherboard", "X670 motherboard", "TUF Gaming B550", "ROG Strix B550"], "MB-B550-MSI" => ["MSI B550", "AM4 motherboard"],
+  "MB-B760M-GB" => ["B760 motherboard", "Gigabyte Z690", "Gigabyte B660", "Gigabyte Z590", "Gigabyte Z490"], "MB-Z790-MSI" => ["Z790 motherboard", "MSI Z690", "MSI motherboard"],
+  "MB-A620M-ASR" => ["A620 motherboard", "ASRock B550", "ASRock B450", "A520 motherboard", "B450 motherboard"],
   "RAM-FB-16-D5" => ["Kingston Fury Beast DDR5", "DDR5 SDRAM", "DDR5 memory"], "RAM-VG-32-D5" => ["Corsair Vengeance DDR5", "Corsair Vengeance", "DDR5 SDRAM"],
   "RAM-FB-16-D4" => ["Kingston Fury Beast DDR4", "Kingston HyperX Fury", "DDR4 SDRAM"], "RAM-RJ-32-D4" => ["G.Skill Ripjaws", "DDR4 memory module"],
   "SSD-980-1T" => ["Samsung 980 NVMe", "M.2 NVMe SSD"], "SSD-SN580-500" => ["WD Blue SN580", "M.2 NVMe SSD"],
   "SSD-NV2-2T" => ["Kingston NV2", "M.2 NVMe SSD"], "HDD-BC-2T" => ["Seagate BarraCuda", "3.5 inch hard disk drive"],
-  "HDD-WB-4T" => ["WD Blue hard drive", "3.5 inch hard disk drive"],
+  "HDD-WB-4T" => ["WD Blue hard drive", "Western Digital hard disk drive", "3.5 inch hard disk drive"],
   "PSU-RM750E" => ["Corsair RM750", "ATX power supply"], "PSU-PP12-650" => ["be quiet power supply", "ATX power supply"],
-  "PSU-CHT-600" => ["Chieftec power supply", "Chieftec", "computer power supply"],
-  "CASE-H5FLOW" => ["NZXT H5", "ATX computer case"], "CASE-LL216" => ["Lian Li Lancool", "Lian Li", "computer case tower"],
+  "PSU-CHT-600" => ["Chieftec power supply", "ATX power supply"],
+  "CASE-H5FLOW" => ["NZXT H5", "ATX computer case"], "CASE-LL216" => ["Lian Li Lancool", "Lian Li case", "computer case tower"],
   "CASE-CH360" => ["DeepCool case", "micro ATX computer case"],
   "COOL-NHD15" => ["Noctua NH-D15", "CPU tower cooler"], "COOL-AK400" => ["DeepCool AK400", "CPU tower cooler"],
   "COOL-LF2-240" => ["Arctic Liquid Freezer", "AIO liquid cooler"]
+}.freeze
+
+# Фото, відібрані вручну на Wikimedia Commons (мають пріоритет над пошуком)
+PHOTO_FILES = {
+  "MB-Z790-MSI" => "Asus-ROG-Strix-Z390-F-Gaming-Motherboard 20201120 DSC6025.jpg",
+  "PSU-CHT-600" => "ATX-Netzteil.jpg",
+  "CASE-LL216" => "Cooler Master 690 II Advanced Nvidia Edition Mid Tower.jpg",
+  "CASE-CH360" => "TT Chaser A21 face 20141129 1.jpg"
 }.freeze
 
 # Імітація популярності для блоку «Популярні товари»
@@ -181,7 +189,7 @@ else
   puts "Фото товарів (Wikimedia Commons)…"
   fetcher = ProductPhotoFetcher.new(offline: ENV["PHOTOS"] == "cache")
   Product.includes(category: :parent).with_attached_photo.find_each do |product|
-    fetcher.attach(product, PHOTO_QUERIES[product.sku])
+    fetcher.attach(product, PHOTO_QUERIES[product.sku], pinned: PHOTO_FILES[product.sku])
   end
   fetcher.write_attribution
 end

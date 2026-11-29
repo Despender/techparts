@@ -31,14 +31,34 @@ class ProductPhotoFetcher
   # Слова в назві файлу, що вказують на непридатне фото товару
   EXCLUDED_WORDS = %w[screenshot screen diagram chart graph logo bottom underside back die dieshot xray
                       benchmark map table comparison laptop notebook sodimm phone smartphone tablet echo
-                      amazon router console coolant paste].freeze
+                      amazon router console coolant paste motherboards headquarters building booth
+                      exhibition expo computex store shop].freeze
   EXCLUDED_PHRASES = ["so dimm"].freeze
+
+  # Файли, які вже відібрано вручну як непридатні (не той товар)
+  REJECTED_TITLES = [
+    "VT82C694X.jpg", "I Paired AMD Ryzen 7 5700x With Asus Prime A 320M-K Motherboard.jpg",
+    "AMD Ryzen 5 7600 bottom IMGP6779 smial wp.jpg", "CPU processor coolant (2026).jpg",
+    "Amazon Echo Dot (RS03QR) - motherboard-0557.jpg", "Håkan Lans computer color graphics card Datacolor.jpg",
+    "ASUS TUF Gaming motherboards 20190601.jpg", "GIGABYTE P55-UD6 Motherboard Unboxed.jpg",
+    "Dell PowerEdge 500SC ATX motherboard front.jpg", "J1900 SoC ITX Mainboard in Micro-ATX Computer Case IMG 1957.JPG",
+    "Lian Li Industrial headquarters 20150210.jpg", "Chieftec Touchgehäuse (3333043436).jpg",
+    "WD Blue Hard Disk Drive connected to Laptop via USB-C.jpg"
+  ].freeze
+
+  # Якщо в запиті немає номера моделі, назва файлу має містити слово, що відповідає категорії товару
+  CATEGORY_KEYWORDS = {
+    "processors" => %w[cpu processor core ryzen athlon pentium xeon], "gpus" => %w[graphics geforce radeon rtx gtx gpu video],
+    "motherboards" => %w[motherboard mainboard], "ram" => %w[ram memory dimm ddr3 ddr4 ddr5 sdram],
+    "storage" => %w[ssd hdd drive disk nvme], "psu" => %w[power supply psu netzteil],
+    "cases" => %w[case chassis tower], "cooling" => %w[cooler heatsink fan cooling]
+  }.freeze
 
   # Загальні запити, якщо за назвою моделі нічого придатного не знайдено
   CATEGORY_FALLBACK = {
     "processors" => ["Intel Core processor", "AMD Ryzen processor", "desktop CPU"],
     "gpus" => ["GeForce graphics card", "Radeon graphics card", "PCI Express graphics card"],
-    "motherboards" => ["ATX motherboard", "Micro ATX motherboard", "desktop motherboard"],
+    "motherboards" => ["Z390 motherboard", "B450 motherboard", "X570 motherboard", "Z490 motherboard"],
     "ram" => ["DDR4 SDRAM", "DIMM memory module"], "storage" => ["hard disk drive", "NVMe SSD"],
     "psu" => ["ATX power supply", "computer power supply"], "cases" => ["ATX computer case", "computer case tower"],
     "cooling" => ["CPU cooler", "CPU heatsink fan"]
@@ -56,7 +76,9 @@ class ProductPhotoFetcher
                            .map { |_, info| info["title"] }.to_set
   end
 
-  def attach(product, queries)
+  # pinned — назва конкретного файлу на Wikimedia Commons, відібраного вручну (має пріоритет над пошуком)
+  def attach(product, queries, pinned: nil)
+    @pinned = pinned
     cached = cached_file(product)
     if product.photo.attached?
       # Фото, завантажене менеджером, і актуальне фото з seeds не чіпаємо;
@@ -100,11 +122,13 @@ class ProductPhotoFetcher
   def download_for(product, queries)
     return if @offline
 
-    all_queries = Array(queries) + CATEGORY_FALLBACK.fetch(product.category.root.slug, [])
-    image = nil
+    @category = product.category.root.slug
+    image = file_info(@pinned) if @pinned
+    all_queries = Array(queries) + CATEGORY_FALLBACK.fetch(@category, [])
     all_queries.each do |query|
-      image = search(query)
       break if image
+
+      image = search(query)
     end
     unless image
       say "  – #{product.sku}: придатного фото не знайдено"
@@ -119,6 +143,18 @@ class ProductPhotoFetcher
     path
   end
 
+  # Відомості про конкретний файл Commons за його назвою
+  def file_info(title)
+    params = { action: "query", format: "json", titles: "File:#{title}", prop: "imageinfo",
+               iiprop: "url|mime|size|extmetadata", iiurlwidth: 640, iiextmetadatafilter: "Artist|LicenseShortName" }
+    uri = URI(API)
+    uri.query = URI.encode_www_form(params)
+    page = JSON.parse(http_get(uri)).dig("query", "pages")&.values&.first
+    return if page.nil? || page.key?("missing") || page["imageinfo"].blank?
+
+    image_hash(page)
+  end
+
   def search(query)
     params = {
       action: "query", format: "json", generator: "search", gsrnamespace: 6, gsrlimit: 20,
@@ -129,10 +165,15 @@ class ProductPhotoFetcher
     uri.query = URI.encode_www_form(params)
     pages = JSON.parse(http_get(uri)).dig("query", "pages")&.values || []
     page = pages.sort_by { |p| p["index"].to_i }.find do |p|
-      suitable?(p, query) && !@used_titles.include?(p["title"].delete_prefix("File:"))
+      title = p["title"].delete_prefix("File:")
+      suitable?(p, query) && !@used_titles.include?(title) && !REJECTED_TITLES.include?(title)
     end
     return unless page
 
+    image_hash(page)
+  end
+
+  def image_hash(page)
     info = page["imageinfo"][0]
     { title: page["title"].delete_prefix("File:"), url: info["thumburl"] || info["url"], page: info["descriptionurl"],
       artist: plain(info.dig("extmetadata", "Artist", "value")) || "невідомо",
@@ -155,7 +196,12 @@ class ProductPhotoFetcher
     return false unless numeric.all? { |t| title.include?(t) }
 
     matched = words.count { |t| title.include?(t) }
-    numeric.any? ? (words.empty? || matched >= 1) : matched >= [words.size, 2].min
+    return words.empty? || matched >= 1 if numeric.any?
+
+    keywords = CATEGORY_KEYWORDS.fetch(@category.to_s, [])
+    return false if keywords.any? && keywords.none? { |k| title_words.include?(k) || title_words.include?("#{k}s") }
+
+    matched >= [words.size, 2].min
   end
 
   def normalize(text)

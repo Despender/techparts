@@ -1,8 +1,8 @@
 # Джерела фото товарів (Wikimedia Commons)
 
-- case-ch360.jpg — «J1900 SoC ITX Mainboard in Micro-ATX Computer Case IMG 1957.JPG», автор: Hans Haase, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:J1900_SoC_ITX_Mainboard_in_Micro-ATX_Computer_Case_IMG_1957.JPG
+- case-ch360.jpg — «TT Chaser A21 face 20141129 1.jpg», автор: Custardcream 卡市達, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:TT_Chaser_A21_face_20141129_1.jpg
 - case-h5flow.jpg — «ATX computer case - left - 2018-05-18.jpg», автор: Bretwa, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ATX_computer_case_-_left_-_2018-05-18.jpg
-- case-ll216.jpg — «Lian Li Industrial headquarters 20150210.jpg», автор: Solomon203, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Lian_Li_Industrial_headquarters_20150210.jpg
+- case-ll216.jpg — «Cooler Master 690 II Advanced Nvidia Edition Mid Tower.jpg», автор: Jenkinslane, ліцензія: CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Cooler_Master_690_II_Advanced_Nvidia_Edition_Mid_Tower.jpg
 - cool-ak400.jpg — «DeepCool AK400 1.jpg», автор: photo: Qurren (talk) Taken with Canon PowerShot G9 X, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:DeepCool_AK400_1.jpg
 - cool-lf2-240.jpg — «Corsair H100i 240mm CPU cooler. On MSI Z590 Torpedo motherboard. (51987363353).jpg», автор: Chi Ho Chan from Hong Kong, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:Corsair_H100i_240mm_CPU_cooler._On_MSI_Z590_Torpedo_motherboard._(51987363353).jpg
 - cool-nhd15.jpg — «NH-D15 with classic fans.jpg», автор: Kaleb Kloppe, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:NH-D15_with_classic_fans.jpg
@@ -19,12 +19,13 @@
 - gpu-rx7600.jpg — «ASUS AMD RX 6600 XT, in the box. (51999585263).jpg», автор: Chi Ho Chan from Hong Kong, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:ASUS_AMD_RX_6600_XT,_in_the_box._(51999585263).jpg
 - gpu-rx7800xt.jpg — «Amd-radeon-rx6800xt-from2020year-angle.jpg», автор: Vitaly Zdanevich, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Amd-radeon-rx6800xt-from2020year-angle.jpg
 - hdd-bc-2t.jpg — «Seagate Barracuda 1500GB 02.jpg», автор: Hubert Berberich (HubiB), ліцензія: CC BY 3.0, https://commons.wikimedia.org/wiki/File:Seagate_Barracuda_1500GB_02.jpg
-- hdd-wb-4t.jpg — «WD Blue Hard Disk Drive connected to Laptop via USB-C.jpg», автор: Augkun-ane, ліцензія: CC BY 4.0, https://commons.wikimedia.org/wiki/File:WD_Blue_Hard_Disk_Drive_connected_to_Laptop_via_USB-C.jpg
-- mb-a620m-asr.jpg — «Dell PowerEdge 500SC ATX motherboard front.jpg», автор: RichardG867, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Dell_PowerEdge_500SC_ATX_motherboard_front.jpg
+- hdd-wb-4t.jpg — «My Passport Ultra Metal Edition - case opened with hard disk WD Blue WD10JMVW-3142.jpg», автор: Raimond Spekking, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:My_Passport_Ultra_Metal_Edition_-_case_opened_with_hard_disk_WD_Blue_WD10JMVW-3142.jpg
+- mb-a620m-asr.jpg — «Asus ROG Strix Z390-H motherboard.JPG», автор: MKFI, ліцензія: Public domain, https://commons.wikimedia.org/wiki/File:Asus_ROG_Strix_Z390-H_motherboard.JPG
 - mb-b550-msi.jpg — «MSI B550 Tomahawk 19354.jpg», автор: Michael Wolf (Webseite), ліцензія: CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:MSI_B550_Tomahawk_19354.jpg
-- mb-b650-tuf.jpg — «ASUS TUF Gaming motherboards 20190601.jpg», автор: Solomon203, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ASUS_TUF_Gaming_motherboards_20190601.jpg
-- mb-b760m-gb.jpg — «GIGABYTE P55-UD6 Motherboard Unboxed.jpg», автор: Axel Bührmann, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:GIGABYTE_P55-UD6_Motherboard_Unboxed.jpg
-- psu-cht-600.jpg — «Chieftec Touchgehäuse (3333043436).jpg», автор: Simon Wüllhorst, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:Chieftec_Touchgeh%C3%A4use_(3333043436).jpg
+- mb-b650-tuf.jpg — «Asus-ROG-Strix-Z390-F-Gaming-Motherboard 20201120 DSC6025.jpg», автор: PantheraLeo1359531, ліцензія: CC BY 4.0, https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg
+- mb-b760m-gb.jpg — «Corsair H100i, MSI Z590, Gigabyte 1660Ti (51987301051).jpg», автор: Chi Ho Chan from Hong Kong, ліцензія: CC BY 2.0, https://commons.wikimedia.org/wiki/File:Corsair_H100i,_MSI_Z590,_Gigabyte_1660Ti_(51987301051).jpg
+- mb-z790-msi.jpg — «Asus-ROG-Strix-Z390-F-Gaming-Motherboard 20201120 DSC6025.jpg», автор: PantheraLeo1359531, ліцензія: CC BY 4.0, https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg
+- psu-cht-600.jpg — «ATX-Netzteil.jpg», автор: User Smial on de.wikipedia, ліцензія: CC BY-SA 2.0 de, https://commons.wikimedia.org/wiki/File:ATX-Netzteil.jpg
 - psu-pp12-650.jpg — «TFX power supply unit.jpg», автор: Dsimic, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:TFX_power_supply_unit.jpg
 - psu-rm750e.jpg — «ATX Computer power supply unit.jpg», автор: Dmitry Makeev, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:ATX_Computer_power_supply_unit.jpg
 - ram-fb-16-d4.jpg — «HyperX Fury 4gb DDR3.jpg», автор: Mr Yukio, ліцензія: CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:HyperX_Fury_4gb_DDR3.jpg
